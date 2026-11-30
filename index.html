@@ -18,6 +18,76 @@
       main > :last-child { margin-bottom: 0 !important; }
     }
     ::-webkit-scrollbar { display: none; }
+
+    /* ====== FLIPKART STYLE PRODUCT DETAIL MODAL ====== */
+    #pd-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: #fff;
+      z-index: 99999;
+      overflow-y: auto;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      padding-bottom: 86px;
+    }
+    .pd-header {
+      position: sticky; top: 0; background: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-bottom: 1px solid #eceef1; z-index: 10;
+    }
+    .pd-back {
+      font-size: 20px; background: #f2f4f7; border: none; border-radius: 9999px;
+      width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: #191c1e; font-weight: 700;
+    }
+    .pd-img-box { position: relative; width: 100%; background: #f2f4f7; text-align: center; }
+    .pd-img-box img { width: 100%; max-height: 440px; object-fit: contain; display: block; margin: 0 auto; }
+    .pd-rating {
+      position: absolute; bottom: 12px; left: 12px;
+      background: #fff; padding: 4px 10px; border-radius: 6px;
+      font-size: 13px; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.15); color: #191c1e;
+    }
+    .pd-rating span { color: #006b2e; }
+    .pd-body { padding: 16px; }
+    .pd-brand { color: #727786; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .pd-title { font-size: 18px; font-weight: 700; color: #191c1e; margin: 4px 0 10px; line-height: 1.35; }
+    .pd-deal-tag {
+      display: inline-block; background: #006b2e; color: #fff;
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
+    }
+    .pd-price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .pd-discount { color: #006b2e; font-size: 17px; font-weight: 700; }
+    .pd-mrp { color: #727786; text-decoration: line-through; font-size: 14px; }
+    .pd-price { color: #191c1e; font-size: 22px; font-weight: 800; }
+    .pd-section-title { font-size: 14px; font-weight: 700; color: #191c1e; margin: 16px 0 10px; }
+    .pd-sizes { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pd-size-btn {
+      min-width: 48px; height: 40px; padding: 0 12px; border: 1.5px solid #c2c6d6;
+      background: #fff; color: #191c1e; border-radius: 8px; font-weight: 700; font-size: 13px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .pd-size-btn.active { border-color: #0056c3; background: #d9e2ff; color: #001944; }
+    .pd-details-box {
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid #eceef1;
+      font-size: 13px; color: #424754; line-height: 1.6;
+    }
+    .pd-details-box table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .pd-details-box td { padding: 7px 0; border-bottom: 1px solid #f2f4f7; }
+    .pd-details-box td:first-child { color: #727786; width: 35%; font-weight: 600; }
+    .pd-footer {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: #fff; display: flex; gap: 10px; padding: 10px 14px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.08); box-sizing: border-box; z-index: 20;
+    }
+    .pd-btn-call {
+      flex: 1; padding: 12px; border: 1px solid #c2c6d6; background: #fff;
+      border-radius: 8px; font-weight: 700; font-size: 13px; color: #191c1e;
+      text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;
+    }
+    .pd-btn-wa {
+      flex: 2; padding: 12px; border: none; background: #006b2e; color: #fff;
+      border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
   </style>
   <script src="https://cdn.tailwindcss.com"></script>
   <script id="tailwind-config">
@@ -329,7 +399,7 @@
               <span class="material-symbols-outlined text-secondary-container text-[28px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
               <div>
                 <h2 class="font-headline-lg text-[22px] sm:text-headline-lg text-on-surface">New Arrivals This Week</h2>
-                <p class="font-body-sm text-body-sm text-on-surface-variant">Fresh men's shirts, kurtas, denims &amp; festive picks</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Tap any item to view full details &amp; select size</p>
               </div>
             </div>
             <a class="hidden sm:inline-flex items-center gap-1 text-primary font-label-md text-label-md hover:underline" href="#catalog">
@@ -342,7 +412,7 @@
         </div>
       </section>
 
-      <!-- 4. FULL CATALOG SECTION (28 ITEMS ACROSS CATEGORIES) -->
+      <!-- 4. FULL CATALOG SECTION -->
       <section class="w-full px-4 lg:px-8 mb-margin-md" id="catalog">
         <div class="max-w-7xl mx-auto">
           <div class="bg-surface-container-lowest p-3 rounded-lg shadow-sm mb-gutter-md flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-md">
@@ -416,7 +486,6 @@
               </div>
             </div>
 
-            <!-- Clean Store Info Card (No broken placeholder SVG) -->
             <div class="lg:col-span-6 flex flex-col gap-gutter">
               <div class="w-full rounded-xl bg-gradient-to-br from-primary-fixed/60 via-surface-container-low to-secondary-fixed/40 border border-outline-variant/40 p-5 flex flex-col justify-between gap-4">
                 <div class="flex items-center justify-between flex-wrap gap-2">
@@ -538,7 +607,56 @@
     </div>
   </footer>
 
+  <!-- ====== FLIPKART STYLE PRODUCT DETAIL MODAL ====== -->
+  <div id="pd-modal">
+    <div class="pd-header">
+      <button class="pd-back" onclick="closeProductModal()" aria-label="Back">←</button>
+      <span style="font-weight:700; font-size:15px; color:#191c1e;">Product Details</span>
+      <span style="width:36px;"></span>
+    </div>
+
+    <div class="pd-img-box">
+      <img id="pd-img" src="" alt="Product">
+      <div class="pd-rating" id="pd-rating">4.5 <span>★</span></div>
+    </div>
+
+    <div class="pd-body">
+      <div class="pd-brand" id="pd-brand">STORE COLLECTION</div>
+      <div class="pd-title" id="pd-title">Product Name</div>
+      <div class="pd-deal-tag" id="pd-badge">HOT DEAL</div>
+
+      <div class="pd-price-row">
+        <span class="pd-discount" id="pd-discount">40% OFF</span>
+        <span class="pd-mrp" id="pd-mrp">₹1,499</span>
+        <span class="pd-price" id="pd-price">₹899</span>
+      </div>
+
+      <div class="pd-section-title">Select Size</div>
+      <div class="pd-sizes" id="pd-sizes"></div>
+
+      <div class="pd-details-box">
+        <div class="pd-section-title" style="margin-top:0;">Product Highlights</div>
+        <table>
+          <tr><td>Fabric</td><td id="pd-fabric">Premium Cotton Blend</td></tr>
+          <tr><td>Fit</td><td id="pd-fit">Tailored / Comfort Fit</td></tr>
+          <tr><td>Occasion</td><td id="pd-occasion">Casual, Party &amp; Festive</td></tr>
+          <tr><td>In-Store Service</td><td>Free 30-Min Alteration &amp; 7-Day Exchange</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="pd-footer">
+      <a href="tel:+919876543210" class="pd-btn-call" id="pd-call-link">📞 Call Store</a>
+      <button class="pd-btn-wa" onclick="orderOnWhatsApp()">Order on WhatsApp</button>
+    </div>
+  </div>
+
   <script>
+    // ====== APNA WHATSAPP AUR PHONE NUMBER YAHAN DALEIN ======
+    const STORE_WHATSAPP = "919876543210"; // 91 ke saath apna 10-digit WhatsApp number likhein
+    const STORE_PHONE = "+919876543210";
+    // ========================================================
+
     const IMG_SHIRT_BLUE = "https://lh3.googleusercontent.com/aida-public/AB6AXuAPHuWqZgqVnV9pNHKDDKR3rABMRGCDU4HXKEZwUUwg0L8q7D0n8GDdTk4INFcVJ0rVgUDWH9KQOjKdlOl1TIuaGtUHOk9rUoWUgNLH7889GaUXW9vZw9hAfkevbFK_b1G-i3Lf6tqSUl_7i3cx-rpb75odbM11y5UvY1Pxj7kiWUimY50qv15ve-C59D1ZQ-l7eyzo5VnGHCd_JGuBZBxHY3xhLZV1Phl_jPXi73Q";
     const IMG_SHIRT_WHITE = "https://lh3.googleusercontent.com/aida-public/AB6AXuAhQDNlaWFUGKRj3Sh2_nLVX1VgIt3iH15175ezMRTVzwopXwexYM3w1vUhDbyXdoZfRuK50JjjO07ENzRNDqlGV4CFo9U3Kpe3wcsvTDMO6Bx59B5eZLmG5f6VFOg2w6TZHlDGWgGq1adUErjiSo7Pt4RCLU-w5TzguucYFqtDCLR63SmPamZcSd4Psg7R14hgNNDY3vF9YLwgilxR6MIKgFk7VCSDFPNPSEE-IjY";
     const IMG_KURTA_BUNDI = "https://lh3.googleusercontent.com/aida-public/AB6AXuBOlaLCKc3x4mkjxC27Tm64gPiFpHVcWIHgtQnDL0HHZ8fW7_x05xZLQZrBdWTNwBPbalkCEA8neBpIiRVbMfLpUi89qOJApLSnL_Xt72Vk8pBxNv9_WJF6EkjCzFwrgwTzE21zGZnbsTl2TJQWRtNwgBidbZuA1PuVs9LvXpt9zrTrWnBgd-K4h1aH6mNAyp6rC_EfhCXb50CO-WQ4sV6a65I2P3fijUdsqQD07fM";
@@ -550,54 +668,111 @@
     const IMG_SAREE = "https://lh3.googleusercontent.com/aida-public/AB6AXuCiMaPxx-kL9A4_oQX6WFSEOFRb-wuiSpNpqOyLWLyEp07tnv47WRMDBWytzcDgqUmdT9nUTx_asWCM3CJ6Rnif5ksia6T-JnjDIg3K_ETqLOYjubLIaPZ4NB7AUnms1G9TmiP72C_6kty5UcLOeE84M7WMpbwEKgPW-Jim_d2LOTlMBbRgCh4JeqU9E4SlCf2vTeALDRaa7QOHPiCMO8soC2XQqh27GX8_sLFZg0w";
 
     const newArrivals = [
-      { brand: "Rohan Casuals", title: "Royal Indigo Cotton Casual Shirt", price: 899, mrp: 1499, off: "40% OFF", badge: "NEW", rating: "4.4", sizes: ["S","M","L","XL","XXL"], img: IMG_SHIRT_BLUE },
-      { brand: "Rohan Ethnic Studio", title: "Embroidered Silk Kurta with Bundi", price: 2499, mrp: 3999, off: "37% OFF", badge: "FESTIVE", rating: "4.8", sizes: ["M","L","XL"], img: IMG_KURTA_BUNDI },
-      { brand: "Rohan Denim Lab", title: "Slim Fit Stretch Dark Indigo Jeans", price: 1199, mrp: 1999, off: "40% OFF", badge: "POPULAR", rating: "4.6", sizes: ["30","32","34","36"], img: IMG_JEANS },
-      { brand: "Rohan Festive Boutique", title: "Pastel Pink Anarkali Suit Set", price: 1850, mrp: 2800, off: "34% OFF", badge: "NEW", rating: "4.7", sizes: ["S","M","L","XL"], img: IMG_SUIT_PINK }
+      { id: "na-1", brand: "Rohan Casuals", title: "Royal Indigo Cotton Casual Shirt", price: 899, mrp: 1499, off: "40% OFF", badge: "NEW", rating: "4.4", sizes: ["S","M","L","XL","XXL"], fabric: "100% Pure Cotton", fit: "Slim Fit", img: IMG_SHIRT_BLUE },
+      { id: "na-2", brand: "Rohan Ethnic Studio", title: "Embroidered Silk Kurta with Bundi", price: 2499, mrp: 3999, off: "37% OFF", badge: "FESTIVE", rating: "4.8", sizes: ["M","L","XL"], fabric: "Art Silk & Brocade", fit: "Regular Ethnic Fit", img: IMG_KURTA_BUNDI },
+      { id: "na-3", brand: "Rohan Denim Lab", title: "Slim Fit Stretch Dark Indigo Jeans", price: 1199, mrp: 1999, off: "40% OFF", badge: "POPULAR", rating: "4.6", sizes: ["30","32","34","36"], fabric: "Stretch Cotton Denim", fit: "Slim Tapered Fit", img: IMG_JEANS },
+      { id: "na-4", brand: "Rohan Festive Boutique", title: "Pastel Pink Anarkali Suit Set", price: 1850, mrp: 2800, off: "34% OFF", badge: "NEW", rating: "4.7", sizes: ["S","M","L","XL"], fabric: "Georgette & Organza", fit: "Flared Ethnic Fit", img: IMG_SUIT_PINK }
     ];
 
     const catalogItems = [
-      { cat: "Shirts", brand: "Rohan Daily", title: "Classic Oxford Linen Shirt", price: 749, mrp: 1199, off: "38% OFF", badge: "EVERGREEN", sizes: ["M","L","XL"], img: IMG_SHIRT_WHITE },
-      { cat: "Women", brand: "Rohan Heritage", title: "Chanderi Handloom Saree", price: 2199, mrp: 3499, off: "37% OFF", badge: "HANDLOOM", sizes: ["Free Size"], img: IMG_SAREE },
-      { cat: "Blazers", brand: "Rohan Suiting Studio", title: "Textured Partywear Tweed Blazer", price: 3299, mrp: 5499, off: "40% OFF", badge: "STUDIO", sizes: ["38","40","42"], img: IMG_BLAZER },
-      { cat: "Bottoms", brand: "Rohan Trousers", title: "Comfort Chino Trousers", price: 899, mrp: 1399, off: "35% OFF", badge: "COMFORT FIT", sizes: ["30","32","34","38"], img: IMG_CHINO },
+      { id: "c-1", cat: "Shirts", brand: "Rohan Daily", title: "Classic Oxford Linen Shirt", price: 749, mrp: 1199, off: "38% OFF", badge: "EVERGREEN", rating: "4.5", sizes: ["M","L","XL"], fabric: "Linen Cotton Blend", fit: "Modern Tailored Fit", img: IMG_SHIRT_WHITE },
+      { id: "c-2", cat: "Women", brand: "Rohan Heritage", title: "Chanderi Handloom Saree", price: 2199, mrp: 3499, off: "37% OFF", badge: "HANDLOOM", rating: "4.8", sizes: ["Free Size"], fabric: "Handloom Chanderi Silk", fit: "Classic Drape (5.5m + Blouse)", img: IMG_SAREE },
+      { id: "c-3", cat: "Blazers", brand: "Rohan Suiting Studio", title: "Textured Partywear Tweed Blazer", price: 3299, mrp: 5499, off: "40% OFF", badge: "STUDIO", rating: "4.7", sizes: ["38","40","42"], fabric: "Tweed Wool Blend", fit: "Structured Slim Fit", img: IMG_BLAZER },
+      { id: "c-4", cat: "Bottoms", brand: "Rohan Trousers", title: "Comfort Chino Trousers", price: 899, mrp: 1399, off: "35% OFF", badge: "COMFORT FIT", rating: "4.4", sizes: ["30","32","34","38"], fabric: "Stretch Twill Cotton", fit: "Straight Comfort Fit", img: IMG_CHINO },
 
-      // 24 Additional Items (mostly Men's)
-      { cat: "Shirts", brand: "Rohan Casuals", title: "Sky Blue Poplin Formal Shirt", price: 799, mrp: 1299, off: "38% OFF", badge: "NEW", sizes: ["39","40","42"], img: IMG_SHIRT_BLUE },
-      { cat: "Shirts", brand: "Rohan Casuals", title: "Crisp White Party Cotton Shirt", price: 849, mrp: 1399, off: "39% OFF", badge: "HOT", sizes: ["M","L","XL"], img: IMG_SHIRT_WHITE },
-      { cat: "Shirts", brand: "Rohan Daily", title: "Navy Linen Blend Casual Shirt", price: 949, mrp: 1599, off: "41% OFF", badge: "NEW", sizes: ["M","L","XL","XXL"], img: IMG_SHIRT_BLUE },
-      { cat: "Shirts", brand: "Rohan Casuals", title: "Off-White Textured Cuban Shirt", price: 779, mrp: 1299, off: "40% OFF", badge: "TRENDING", sizes: ["S","M","L","XL"], img: IMG_SHIRT_WHITE },
-      { cat: "Shirts", brand: "Rohan Daily", title: "Midnight Blue Slim Fit Shirt", price: 829, mrp: 1399, off: "41% OFF", badge: "NEW", sizes: ["M","L","XL"], img: IMG_SHIRT_BLUE },
-      { cat: "Shirts", brand: "Rohan Casuals", title: "Ivory Breathable Cotton Shirt", price: 699, mrp: 1199, off: "42% OFF", badge: "VALUE", sizes: ["M","L","XL"], img: IMG_SHIRT_WHITE },
+      { id: "c-5", cat: "Shirts", brand: "Rohan Casuals", title: "Sky Blue Poplin Formal Shirt", price: 799, mrp: 1299, off: "38% OFF", badge: "NEW", rating: "4.3", sizes: ["39","40","42"], fabric: "Cotton Poplin", fit: "Slim Formal Fit", img: IMG_SHIRT_BLUE },
+      { id: "c-6", cat: "Shirts", brand: "Rohan Casuals", title: "Crisp White Party Cotton Shirt", price: 849, mrp: 1399, off: "39% OFF", badge: "HOT", rating: "4.6", sizes: ["M","L","XL"], fabric: "100% Combed Cotton", fit: "Tailored Fit", img: IMG_SHIRT_WHITE },
+      { id: "c-7", cat: "Shirts", brand: "Rohan Daily", title: "Navy Linen Blend Casual Shirt", price: 949, mrp: 1599, off: "41% OFF", badge: "NEW", rating: "4.5", sizes: ["M","L","XL","XXL"], fabric: "Linen Blend", fit: "Relaxed Fit", img: IMG_SHIRT_BLUE },
+      { id: "c-8", cat: "Shirts", brand: "Rohan Casuals", title: "Off-White Textured Cuban Shirt", price: 779, mrp: 1299, off: "40% OFF", badge: "TRENDING", rating: "4.5", sizes: ["S","M","L","XL"], fabric: "Textured Cotton", fit: "Boxy Cuban Fit", img: IMG_SHIRT_WHITE },
+      { id: "c-9", cat: "Shirts", brand: "Rohan Daily", title: "Midnight Blue Slim Fit Shirt", price: 829, mrp: 1399, off: "41% OFF", badge: "NEW", rating: "4.4", sizes: ["M","L","XL"], fabric: "Cotton Twill", fit: "Slim Fit", img: IMG_SHIRT_BLUE },
+      { id: "c-10", cat: "Shirts", brand: "Rohan Casuals", title: "Ivory Breathable Cotton Shirt", price: 699, mrp: 1199, off: "42% OFF", badge: "VALUE", rating: "4.3", sizes: ["M","L","XL"], fabric: "Breathable Cotton", fit: "Regular Fit", img: IMG_SHIRT_WHITE },
 
-      { cat: "Ethnic", brand: "Rohan Ethnic Studio", title: "Mustard Silk Kurta & Nehru Set", price: 2299, mrp: 3699, off: "38% OFF", badge: "FESTIVE", sizes: ["M","L","XL"], img: IMG_KURTA_BUNDI },
-      { cat: "Ethnic", brand: "Rohan Ethnic Studio", title: "Royal Wedding Brocade Bundi Set", price: 2899, mrp: 4499, off: "36% OFF", badge: "WEDDING", sizes: ["38","40","42"], img: IMG_FESTIVE },
-      { cat: "Ethnic", brand: "Rohan Ethnic Studio", title: "Golden Zari Festive Kurta Set", price: 1999, mrp: 3199, off: "38% OFF", badge: "NEW", sizes: ["M","L","XL"], img: IMG_KURTA_BUNDI },
-      { cat: "Ethnic", brand: "Rohan Ethnic Studio", title: "Indigo & Gold Celebration Set", price: 2699, mrp: 4299, off: "37% OFF", badge: "STUDIO", sizes: ["M","L","XL"], img: IMG_FESTIVE },
-      { cat: "Ethnic", brand: "Rohan Ethnic Studio", title: "Classic Festive Silk Kurta", price: 1699, mrp: 2699, off: "37% OFF", badge: "POPULAR", sizes: ["M","L","XL","XXL"], img: IMG_KURTA_BUNDI },
-      { cat: "Ethnic", brand: "Rohan Ethnic Studio", title: "Groom Reception Ethnic Jacket Set", price: 3499, mrp: 5499, off: "36% OFF", badge: "WEDDING", sizes: ["38","40","42"], img: IMG_FESTIVE },
+      { id: "c-11", cat: "Ethnic", brand: "Rohan Ethnic Studio", title: "Mustard Silk Kurta & Nehru Set", price: 2299, mrp: 3699, off: "38% OFF", badge: "FESTIVE", rating: "4.7", sizes: ["M","L","XL"], fabric: "Dupion Silk Blend", fit: "Ethnic Fit", img: IMG_KURTA_BUNDI },
+      { id: "c-12", cat: "Ethnic", brand: "Rohan Ethnic Studio", title: "Royal Wedding Brocade Bundi Set", price: 2899, mrp: 4499, off: "36% OFF", badge: "WEDDING", rating: "4.9", sizes: ["38","40","42"], fabric: "Jacquard Brocade", fit: "Tailored Ethnic Fit", img: IMG_FESTIVE },
+      { id: "c-13", cat: "Ethnic", brand: "Rohan Ethnic Studio", title: "Golden Zari Festive Kurta Set", price: 1999, mrp: 3199, off: "38% OFF", badge: "NEW", rating: "4.6", sizes: ["M","L","XL"], fabric: "Silk Blend", fit: "Regular Fit", img: IMG_KURTA_BUNDI },
+      { id: "c-14", cat: "Ethnic", brand: "Rohan Ethnic Studio", title: "Indigo & Gold Celebration Set", price: 2699, mrp: 4299, off: "37% OFF", badge: "STUDIO", rating: "4.8", sizes: ["M","L","XL"], fabric: "Silk & Brocade", fit: "Festive Fit", img: IMG_FESTIVE },
+      { id: "c-15", cat: "Ethnic", brand: "Rohan Ethnic Studio", title: "Classic Festive Silk Kurta", price: 1699, mrp: 2699, off: "37% OFF", badge: "POPULAR", rating: "4.5", sizes: ["M","L","XL","XXL"], fabric: "Art Silk", fit: "Comfort Fit", img: IMG_KURTA_BUNDI },
+      { id: "c-16", cat: "Ethnic", brand: "Rohan Ethnic Studio", title: "Groom Reception Ethnic Jacket Set", price: 3499, mrp: 5499, off: "36% OFF", badge: "WEDDING", rating: "4.9", sizes: ["38","40","42"], fabric: "Premium Jacquard", fit: "Structured Fit", img: IMG_FESTIVE },
 
-      { cat: "Bottoms", brand: "Rohan Denim Lab", title: "Dark Wash Slim Stretch Jeans", price: 1099, mrp: 1799, off: "39% OFF", badge: "NEW", sizes: ["30","32","34","36"], img: IMG_JEANS },
-      { cat: "Bottoms", brand: "Rohan Trousers", title: "Khaki Relaxed Fit Chino Pant", price: 849, mrp: 1349, off: "37% OFF", badge: "DAILY", sizes: ["30","32","34","36"], img: IMG_CHINO },
-      { cat: "Bottoms", brand: "Rohan Denim Lab", title: "Clean Indigo Tapered Denim", price: 1249, mrp: 1999, off: "38% OFF", badge: "POPULAR", sizes: ["30","32","34"], img: IMG_JEANS },
-      { cat: "Bottoms", brand: "Rohan Trousers", title: "Beige Stretch Formal Chino", price: 929, mrp: 1499, off: "38% OFF", badge: "NEW", sizes: ["30","32","34","38"], img: IMG_CHINO },
-      { cat: "Bottoms", brand: "Rohan Denim Lab", title: "Urban Blue Everyday Jeans", price: 999, mrp: 1699, off: "41% OFF", badge: "VALUE", sizes: ["30","32","34","36"], img: IMG_JEANS },
-      { cat: "Bottoms", brand: "Rohan Trousers", title: "Sandstone Smart Casual Chino", price: 879, mrp: 1399, off: "37% OFF", badge: "COMFORT", sizes: ["32","34","36"], img: IMG_CHINO },
+      { id: "c-17", cat: "Bottoms", brand: "Rohan Denim Lab", title: "Dark Wash Slim Stretch Jeans", price: 1099, mrp: 1799, off: "39% OFF", badge: "NEW", rating: "4.5", sizes: ["30","32","34","36"], fabric: "Stretch Denim", fit: "Slim Fit", img: IMG_JEANS },
+      { id: "c-18", cat: "Bottoms", brand: "Rohan Trousers", title: "Khaki Relaxed Fit Chino Pant", price: 849, mrp: 1349, off: "37% OFF", badge: "DAILY", rating: "4.4", sizes: ["30","32","34","36"], fabric: "Cotton Twill", fit: "Relaxed Fit", img: IMG_CHINO },
+      { id: "c-19", cat: "Bottoms", brand: "Rohan Denim Lab", title: "Clean Indigo Tapered Denim", price: 1249, mrp: 1999, off: "38% OFF", badge: "POPULAR", rating: "4.6", sizes: ["30","32","34"], fabric: "Heavyweight Denim", fit: "Tapered Fit", img: IMG_JEANS },
+      { id: "c-20", cat: "Bottoms", brand: "Rohan Trousers", title: "Beige Stretch Formal Chino", price: 929, mrp: 1499, off: "38% OFF", badge: "NEW", rating: "4.5", sizes: ["30","32","34","38"], fabric: "Stretch Cotton", fit: "Smart Slim Fit", img: IMG_CHINO },
+      { id: "c-21", cat: "Bottoms", brand: "Rohan Denim Lab", title: "Urban Blue Everyday Jeans", price: 999, mrp: 1699, off: "41% OFF", badge: "VALUE", rating: "4.4", sizes: ["30","32","34","36"], fabric: "Cotton Denim", fit: "Regular Slim Fit", img: IMG_JEANS },
+      { id: "c-22", cat: "Bottoms", brand: "Rohan Trousers", title: "Sandstone Smart Casual Chino", price: 879, mrp: 1399, off: "37% OFF", badge: "COMFORT", rating: "4.5", sizes: ["32","34","36"], fabric: "Cotton Blend", fit: "Comfort Fit", img: IMG_CHINO },
 
-      { cat: "Blazers", brand: "Rohan Suiting Studio", title: "Charcoal Evening Tweed Blazer", price: 3199, mrp: 4999, off: "36% OFF", badge: "PARTY", sizes: ["38","40","42"], img: IMG_BLAZER },
-      { cat: "Blazers", brand: "Rohan Suiting Studio", title: "Structured Winter Dinner Blazer", price: 3499, mrp: 5699, off: "39% OFF", badge: "NEW", sizes: ["38","40","42"], img: IMG_BLAZER },
-      { cat: "Blazers", brand: "Rohan Suiting Studio", title: "Cocktail Night Slim Blazer", price: 2999, mrp: 4799, off: "38% OFF", badge: "HOT", sizes: ["38","40","42"], img: IMG_BLAZER },
-      { cat: "Blazers", brand: "Rohan Suiting Studio", title: "Festive Velvet Lapel Blazer", price: 3699, mrp: 5999, off: "38% OFF", badge: "STUDIO", sizes: ["38","40","42"], img: IMG_BLAZER },
+      { id: "c-23", cat: "Blazers", brand: "Rohan Suiting Studio", title: "Charcoal Evening Tweed Blazer", price: 3199, mrp: 4999, off: "36% OFF", badge: "PARTY", rating: "4.7", sizes: ["38","40","42"], fabric: "Tweed Blend", fit: "Slim Blazer Fit", img: IMG_BLAZER },
+      { id: "c-24", cat: "Blazers", brand: "Rohan Suiting Studio", title: "Structured Winter Dinner Blazer", price: 3499, mrp: 5699, off: "39% OFF", badge: "NEW", rating: "4.8", sizes: ["38","40","42"], fabric: "Winter Suiting Fabric", fit: "Structured Fit", img: IMG_BLAZER },
+      { id: "c-25", cat: "Blazers", brand: "Rohan Suiting Studio", title: "Cocktail Night Slim Blazer", price: 2999, mrp: 4799, off: "38% OFF", badge: "HOT", rating: "4.6", sizes: ["38","40","42"], fabric: "Poly-Wool Blend", fit: "Slim Fit", img: IMG_BLAZER },
+      { id: "c-26", cat: "Blazers", brand: "Rohan Suiting Studio", title: "Festive Velvet Lapel Blazer", price: 3699, mrp: 5999, off: "38% OFF", badge: "STUDIO", rating: "4.8", sizes: ["38","40","42"], fabric: "Velvet & Suiting Blend", fit: "Tailored Fit", img: IMG_BLAZER },
 
-      { cat: "Women", brand: "Rohan Festive Boutique", title: "Blush Pink Festive Suit Set", price: 1799, mrp: 2799, off: "36% OFF", badge: "NEW", sizes: ["S","M","L","XL"], img: IMG_SUIT_PINK },
-      { cat: "Women", brand: "Rohan Heritage", title: "Emerald Festive Silk Saree", price: 2399, mrp: 3799, off: "37% OFF", badge: "FESTIVE", sizes: ["Free Size"], img: IMG_SAREE }
+      { id: "c-27", cat: "Women", brand: "Rohan Festive Boutique", title: "Blush Pink Festive Suit Set", price: 1799, mrp: 2799, off: "36% OFF", badge: "NEW", rating: "4.7", sizes: ["S","M","L","XL"], fabric: "Silk Georgette", fit: "Festive Fit", img: IMG_SUIT_PINK },
+      { id: "c-28", cat: "Women", brand: "Rohan Heritage", title: "Emerald Festive Silk Saree", price: 2399, mrp: 3799, off: "37% OFF", badge: "FESTIVE", rating: "4.8", sizes: ["Free Size"], fabric: "Festive Silk", fit: "Classic Saree", img: IMG_SAREE }
     ];
 
+    const ALL_PRODUCTS = [...newArrivals, ...catalogItems];
+    let selectedSize = "";
+    let currentProduct = null;
+
+    document.getElementById("pd-call-link").href = "tel:" + STORE_PHONE;
+
+    function openProductDetail(productId) {
+      const item = ALL_PRODUCTS.find(p => p.id === productId);
+      if (!item) return;
+
+      currentProduct = item;
+      selectedSize = item.sizes[0] || "M";
+
+      document.getElementById("pd-img").src = item.img;
+      document.getElementById("pd-img").alt = item.title;
+      document.getElementById("pd-brand").innerText = item.brand;
+      document.getElementById("pd-title").innerText = item.title;
+      document.getElementById("pd-badge").innerText = item.badge;
+      document.getElementById("pd-discount").innerText = item.off;
+      document.getElementById("pd-mrp").innerText = "₹" + item.mrp.toLocaleString("en-IN");
+      document.getElementById("pd-price").innerText = "₹" + item.price.toLocaleString("en-IN");
+      document.getElementById("pd-rating").innerHTML = `${item.rating || "4.5"} <span>★</span>`;
+      document.getElementById("pd-fabric").innerText = item.fabric || "Premium Fabric";
+      document.getElementById("pd-fit").innerText = item.fit || "Tailored Fit";
+      document.getElementById("pd-occasion").innerText = item.cat === "Ethnic" ? "Wedding & Festive" : (item.cat === "Blazers" ? "Party, Reception & Formal" : "Daily, Casual & Festive");
+
+      const sizesContainer = document.getElementById("pd-sizes");
+      sizesContainer.innerHTML = item.sizes.map((sz, idx) => `
+        <button type="button" class="pd-size-btn ${idx === 0 ? "active" : ""}" onclick="selectSize(this, '${sz}')">${sz}</button>
+      `).join("");
+
+      document.getElementById("pd-modal").style.display = "block";
+      document.body.style.overflow = "hidden";
+    }
+
+    function selectSize(btn, size) {
+      document.querySelectorAll(".pd-size-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedSize = size;
+    }
+
+    function closeProductModal() {
+      document.getElementById("pd-modal").style.display = "none";
+      document.body.style.overflow = "auto";
+    }
+
+    function orderOnWhatsApp() {
+      if (!currentProduct) return;
+      const msg = `Hi Rohan Fashion Store! Mujhe yeh product order/enquire karna hai:\n\n` +
+                  `• *Product:* ${currentProduct.title}\n` +
+                  `• *Brand:* ${currentProduct.brand}\n` +
+                  `• *Size:* ${selectedSize}\n` +
+                  `• *Price:* ₹${currentProduct.price.toLocaleString("en-IN")}\n\n` +
+                  `Kya yeh size available hai?`;
+      const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
     function renderCard(item, showRating = false) {
-      const waText = encodeURIComponent(`Hi Rohan Store, I want to enquire about ${item.title} (Rs.${item.price})`);
+      const waText = encodeURIComponent(`Hi Rohan Store, I want to enquire about ${item.title} (Size: ${item.sizes[0]}, Rs.${item.price})`);
       const sizeBadges = item.sizes.map(s => `<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-[11px]">${s}</span>`).join("");
       return `
-        <div class="bg-surface-container-lowest rounded-lg shadow-sm overflow-hidden flex flex-col group transition-all hover:shadow-md">
+        <div onclick="openProductDetail('${item.id}')" class="cursor-pointer bg-surface-container-lowest rounded-lg shadow-sm overflow-hidden flex flex-col group transition-all hover:shadow-md">
           <div class="relative w-full aspect-[3/4] overflow-hidden bg-surface-container">
             <div class="w-full h-full bg-cover bg-center transition-transform duration-300 group-hover:scale-105" style="background-image: url('${item.img}')"></div>
             <div class="absolute top-2 left-2 flex flex-col gap-1 items-start">
@@ -625,8 +800,8 @@
                 <div class="flex gap-1 flex-wrap">${sizeBadges}</div>
               </div>
             </div>
-            <div class="mt-space-md pt-space-xs">
-              <a class="w-full h-10 rounded-lg bg-tertiary text-on-tertiary font-label-md text-[11px] sm:text-label-md flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 transition-all" href="https://wa.me/?text=${waText}" rel="noopener" target="_blank">
+            <div class="mt-space-md pt-space-xs" onclick="event.stopPropagation()">
+              <a class="w-full h-10 rounded-lg bg-tertiary text-on-tertiary font-label-md text-[11px] sm:text-label-md flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 transition-all" href="https://wa.me/${STORE_WHATSAPP}?text=${waText}" rel="noopener" target="_blank">
                 <span class="material-symbols-outlined text-[18px]">chat</span>
                 <span>Enquire on WhatsApp</span>
               </a>
@@ -668,210 +843,3 @@
   </script>
 </body>
 </html>
-<!-- ====== FLIPKART STYLE PRODUCT DETAIL POPUP START ====== -->
-<style>
-  #pd-modal {
-    display: none;
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: #fff;
-    z-index: 99999;
-    overflow-y: auto;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    padding-bottom: 80px;
-  }
-  .pd-header {
-    position: sticky; top: 0; background: #fff;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 16px; border-bottom: 1px solid #eee; z-index: 10;
-  }
-  .pd-back { font-size: 22px; background: none; border: none; cursor: pointer; padding: 4px 8px; }
-  .pd-img-box { position: relative; width: 100%; background: #f8f8f8; text-align: center; }
-  .pd-img-box img { width: 100%; max-height: 420px; object-fit: contain; }
-  .pd-rating {
-    position: absolute; bottom: 12px; left: 12px;
-    background: #fff; padding: 4px 10px; border-radius: 6px;
-    font-size: 13px; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-  }
-  .pd-rating span { color: #26a541; }
-  .pd-body { padding: 16px; }
-  .pd-brand { color: #878787; font-size: 13px; font-weight: 600; text-transform: uppercase; }
-  .pd-title { font-size: 18px; font-weight: 600; color: #212121; margin: 4px 0 10px; }
-  .pd-deal-tag {
-    display: inline-block; background: #26a541; color: #fff;
-    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
-  }
-  .pd-price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; }
-  .pd-discount { color: #26a541; font-size: 18px; font-weight: 700; }
-  .pd-mrp { color: #878787; text-decoration: line-through; font-size: 15px; }
-  .pd-price { color: #212121; font-size: 22px; font-weight: 700; }
-  .pd-section-title { font-size: 15px; font-weight: 700; color: #212121; margin: 16px 0 10px; }
-  .pd-sizes { display: flex; gap: 10px; flex-wrap: wrap; }
-  .pd-size-btn {
-    min-width: 48px; height: 42px; border: 1.5px solid #d4d5d9;
-    background: #fff; border-radius: 8px; font-weight: 600; font-size: 14px;
-    cursor: pointer; transition: 0.2s;
-  }
-  .pd-size-btn.active { border-color: #2874f0; background: #f0f5ff; color: #2874f0; }
-  .pd-details-box {
-    margin-top: 18px; padding-top: 14px; border-top: 1px solid #f0f0f0;
-    font-size: 14px; color: #444; line-height: 1.6;
-  }
-  .pd-details-box table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-  .pd-details-box td { padding: 6px 0; border-bottom: 1px solid #f5f5f5; }
-  .pd-details-box td:first-child { color: #878787; width: 35%; }
-  .pd-footer {
-    position: fixed; bottom: 0; left: 0; width: 100%;
-    background: #fff; display: flex; gap: 10px; padding: 10px 14px;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.08); box-sizing: border-box;
-  }
-  .pd-btn-call {
-    flex: 1; padding: 13px; border: 1px solid #d4d5d9; background: #fff;
-    border-radius: 8px; font-weight: 700; font-size: 14px; color: #212121;
-    text-align: center; text-decoration: none;
-  }
-  .pd-btn-wa {
-    flex: 2; padding: 13px; border: none; background: #1ea952; color: #fff;
-    border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer;
-  }
-</style>
-
-<div id="pd-modal">
-  <div class="pd-header">
-    <button class="pd-back" onclick="closeProductModal()">←</button>
-    <span style="font-weight:600; font-size:15px;">Product Details</span>
-    <span style="width:24px;"></span>
-  </div>
-
-  <div class="pd-img-box">
-    <img id="pd-img" src="" alt="Product">
-    <div class="pd-rating" id="pd-rating">4.4 <span>★</span></div>
-  </div>
-
-  <div class="pd-body">
-    <div class="pd-brand" id="pd-brand">STORE COLLECTION</div>
-    <div class="pd-title" id="pd-title">Product Name</div>
-    <div class="pd-deal-tag">Hot Deal</div>
-
-    <div class="pd-price-row">
-      <span class="pd-discount" id="pd-discount">40% OFF</span>
-      <span class="pd-mrp" id="pd-mrp">₹1,499</span>
-      <span class="pd-price" id="pd-price">₹899</span>
-    </div>
-
-    <div class="pd-section-title">Select Size</div>
-    <div class="pd-sizes" id="pd-sizes">
-      <button class="pd-size-btn" onclick="selectSize(this, 'S')">S</button>
-      <button class="pd-size-btn active" onclick="selectSize(this, 'M')">M</button>
-      <button class="pd-size-btn" onclick="selectSize(this, 'L')">L</button>
-      <button class="pd-size-btn" onclick="selectSize(this, 'XL')">XL</button>
-      <button class="pd-size-btn" onclick="selectSize(this, 'XXL')">XXL</button>
-    </div>
-
-    <div class="pd-details-box">
-      <div class="pd-section-title" style="margin-top:0;">Product Highlights</div>
-      <table>
-        <tr><td>Fabric</td><td id="pd-fabric">Premium Cotton Blend</td></tr>
-        <tr><td>Fit</td><td id="pd-fit">Regular / Tailored Fit</td></tr>
-        <tr><td>Occasion</td><td id="pd-occasion">Casual & Festive Wear</td></tr>
-        <tr><td>Wash Care</td><td>Gentle Machine / Hand Wash</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <div class="pd-footer">
-    <a href="tel:+919999999999" class="pd-btn-call" id="pd-call-link">📞 Call Store</a>
-    <button class="pd-btn-wa" onclick="orderOnWhatsApp()">Order on WhatsApp</button>
-  </div>
-</div>
-
-<script>
-  // ====== APNA WHATSAPP AUR PHONE NUMBER YAHAN DALEIN ======
-  const STORE_WHATSAPP = "919999999999"; // 91 ke saath apna 10 digit number likhein
-  const STORE_PHONE = "+919999999999";
-  // ========================================================
-
-  let selectedSize = "M";
-  let currentProduct = {};
-
-  document.getElementById("pd-call-link").href = "tel:" + STORE_PHONE;
-
-  function selectSize(btn, size) {
-    document.querySelectorAll(".pd-size-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    selectedSize = size;
-  }
-
-  function closeProductModal() {
-    document.getElementById("pd-modal").style.display = "none";
-    document.body.style.overflow = "auto";
-  }
-
-  function orderOnWhatsApp() {
-    const msg = `Hi! Mujhe aapki website se yeh product order karna hai:\n\n` +
-                `*Product:* ${currentProduct.title}\n` +
-                `*Size:* ${selectedSize}\n` +
-                `*Price:* ${currentProduct.price}\n\n` +
-                `Kya yeh stock mein available hai?`;
-    const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
-    window.open(url, "_blank");
-  }
-
-  // Automatic har product card par click lagane ka logic
-  document.addEventListener("DOMContentLoaded", () => {
-    // Page ke saare images dhoondhega jo product cards ke andar hain
-    const images = document.querySelectorAll("img");
-    
-    images.forEach(img => {
-      // Banner ya chhote icons ko chhod kar sirf product cards pakdega
-      const card = img.closest("div[class*='card'], div[class*='product'], div[class*='item'], article") || img.parentElement.parentElement;
-      
-      if (card && card.innerText.includes("₹") && img.clientHeight > 100) {
-        img.style.cursor = "pointer";
-        
-        img.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-
-          const textLines = card.innerText.split("\n").map(t => t.trim()).filter(Boolean);
-          const priceMatch = card.innerText.match(/₹[\d,]+/g) || ["₹899"];
-          const discountMatch = card.innerText.match(/\d+%\s*OFF/i);
-          const ratingMatch = card.innerText.match(/\d\.\d/);
-
-          // Title aur Brand nikalna
-          let title = textLines.find(line => !line.includes("₹") && !line.includes("OFF") && !line.includes("Enquire") && line.length > 6) || "Premium Men's Wear";
-          let brand = textLines.find(line => line === line.toUpperCase() && line.length > 3 && !line.includes("OFF") && !line.includes("NEW")) || "EXCLUSIVE COLLECTION";
-
-          currentProduct = {
-            img: img.src,
-            title: card.dataset.title || title,
-            brand: card.dataset.brand || brand,
-            price: priceMatch[0],
-            mrp: priceMatch[1] || "",
-            discount: discountMatch ? discountMatch[0] : "SPECIAL OFFER",
-            rating: ratingMatch ? ratingMatch[0] : "4.5",
-            fabric: card.dataset.fabric || "100% Pure Cotton / Premium Blend",
-            fit: card.dataset.fit || "Tailored Slim Fit",
-            occasion: card.dataset.occasion || "Casual, Party & Festive"
-          };
-
-          // Modal mein data bharna
-          document.getElementById("pd-img").src = currentProduct.img;
-          document.getElementById("pd-title").innerText = currentProduct.title;
-          document.getElementById("pd-brand").innerText = currentProduct.brand;
-          document.getElementById("pd-price").innerText = currentProduct.price;
-          document.getElementById("pd-mrp").innerText = currentProduct.mrp;
-          document.getElementById("pd-discount").innerText = currentProduct.discount;
-          document.getElementById("pd-rating").innerHTML = `${currentProduct.rating} <span>★</span>`;
-          document.getElementById("pd-fabric").innerText = currentProduct.fabric;
-          document.getElementById("pd-fit").innerText = currentProduct.fit;
-          document.getElementById("pd-occasion").innerText = currentProduct.occasion;
-
-          document.getElementById("pd-modal").style.display = "block";
-          document.body.style.overflow = "hidden";
-        });
-      }
-    });
-  });
-</script>
-<!-- ====== FLIPKART STYLE PRODUCT DETAIL POPUP END ====== -->
