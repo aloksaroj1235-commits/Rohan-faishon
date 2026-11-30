@@ -668,3 +668,210 @@
   </script>
 </body>
 </html>
+<!-- ====== FLIPKART STYLE PRODUCT DETAIL POPUP START ====== -->
+<style>
+  #pd-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #fff;
+    z-index: 99999;
+    overflow-y: auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding-bottom: 80px;
+  }
+  .pd-header {
+    position: sticky; top: 0; background: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; border-bottom: 1px solid #eee; z-index: 10;
+  }
+  .pd-back { font-size: 22px; background: none; border: none; cursor: pointer; padding: 4px 8px; }
+  .pd-img-box { position: relative; width: 100%; background: #f8f8f8; text-align: center; }
+  .pd-img-box img { width: 100%; max-height: 420px; object-fit: contain; }
+  .pd-rating {
+    position: absolute; bottom: 12px; left: 12px;
+    background: #fff; padding: 4px 10px; border-radius: 6px;
+    font-size: 13px; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .pd-rating span { color: #26a541; }
+  .pd-body { padding: 16px; }
+  .pd-brand { color: #878787; font-size: 13px; font-weight: 600; text-transform: uppercase; }
+  .pd-title { font-size: 18px; font-weight: 600; color: #212121; margin: 4px 0 10px; }
+  .pd-deal-tag {
+    display: inline-block; background: #26a541; color: #fff;
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
+  }
+  .pd-price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; }
+  .pd-discount { color: #26a541; font-size: 18px; font-weight: 700; }
+  .pd-mrp { color: #878787; text-decoration: line-through; font-size: 15px; }
+  .pd-price { color: #212121; font-size: 22px; font-weight: 700; }
+  .pd-section-title { font-size: 15px; font-weight: 700; color: #212121; margin: 16px 0 10px; }
+  .pd-sizes { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pd-size-btn {
+    min-width: 48px; height: 42px; border: 1.5px solid #d4d5d9;
+    background: #fff; border-radius: 8px; font-weight: 600; font-size: 14px;
+    cursor: pointer; transition: 0.2s;
+  }
+  .pd-size-btn.active { border-color: #2874f0; background: #f0f5ff; color: #2874f0; }
+  .pd-details-box {
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid #f0f0f0;
+    font-size: 14px; color: #444; line-height: 1.6;
+  }
+  .pd-details-box table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .pd-details-box td { padding: 6px 0; border-bottom: 1px solid #f5f5f5; }
+  .pd-details-box td:first-child { color: #878787; width: 35%; }
+  .pd-footer {
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    background: #fff; display: flex; gap: 10px; padding: 10px 14px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.08); box-sizing: border-box;
+  }
+  .pd-btn-call {
+    flex: 1; padding: 13px; border: 1px solid #d4d5d9; background: #fff;
+    border-radius: 8px; font-weight: 700; font-size: 14px; color: #212121;
+    text-align: center; text-decoration: none;
+  }
+  .pd-btn-wa {
+    flex: 2; padding: 13px; border: none; background: #1ea952; color: #fff;
+    border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer;
+  }
+</style>
+
+<div id="pd-modal">
+  <div class="pd-header">
+    <button class="pd-back" onclick="closeProductModal()">←</button>
+    <span style="font-weight:600; font-size:15px;">Product Details</span>
+    <span style="width:24px;"></span>
+  </div>
+
+  <div class="pd-img-box">
+    <img id="pd-img" src="" alt="Product">
+    <div class="pd-rating" id="pd-rating">4.4 <span>★</span></div>
+  </div>
+
+  <div class="pd-body">
+    <div class="pd-brand" id="pd-brand">STORE COLLECTION</div>
+    <div class="pd-title" id="pd-title">Product Name</div>
+    <div class="pd-deal-tag">Hot Deal</div>
+
+    <div class="pd-price-row">
+      <span class="pd-discount" id="pd-discount">40% OFF</span>
+      <span class="pd-mrp" id="pd-mrp">₹1,499</span>
+      <span class="pd-price" id="pd-price">₹899</span>
+    </div>
+
+    <div class="pd-section-title">Select Size</div>
+    <div class="pd-sizes" id="pd-sizes">
+      <button class="pd-size-btn" onclick="selectSize(this, 'S')">S</button>
+      <button class="pd-size-btn active" onclick="selectSize(this, 'M')">M</button>
+      <button class="pd-size-btn" onclick="selectSize(this, 'L')">L</button>
+      <button class="pd-size-btn" onclick="selectSize(this, 'XL')">XL</button>
+      <button class="pd-size-btn" onclick="selectSize(this, 'XXL')">XXL</button>
+    </div>
+
+    <div class="pd-details-box">
+      <div class="pd-section-title" style="margin-top:0;">Product Highlights</div>
+      <table>
+        <tr><td>Fabric</td><td id="pd-fabric">Premium Cotton Blend</td></tr>
+        <tr><td>Fit</td><td id="pd-fit">Regular / Tailored Fit</td></tr>
+        <tr><td>Occasion</td><td id="pd-occasion">Casual & Festive Wear</td></tr>
+        <tr><td>Wash Care</td><td>Gentle Machine / Hand Wash</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="pd-footer">
+    <a href="tel:+919999999999" class="pd-btn-call" id="pd-call-link">📞 Call Store</a>
+    <button class="pd-btn-wa" onclick="orderOnWhatsApp()">Order on WhatsApp</button>
+  </div>
+</div>
+
+<script>
+  // ====== APNA WHATSAPP AUR PHONE NUMBER YAHAN DALEIN ======
+  const STORE_WHATSAPP = "919999999999"; // 91 ke saath apna 10 digit number likhein
+  const STORE_PHONE = "+919999999999";
+  // ========================================================
+
+  let selectedSize = "M";
+  let currentProduct = {};
+
+  document.getElementById("pd-call-link").href = "tel:" + STORE_PHONE;
+
+  function selectSize(btn, size) {
+    document.querySelectorAll(".pd-size-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedSize = size;
+  }
+
+  function closeProductModal() {
+    document.getElementById("pd-modal").style.display = "none";
+    document.body.style.overflow = "auto";
+  }
+
+  function orderOnWhatsApp() {
+    const msg = `Hi! Mujhe aapki website se yeh product order karna hai:\n\n` +
+                `*Product:* ${currentProduct.title}\n` +
+                `*Size:* ${selectedSize}\n` +
+                `*Price:* ${currentProduct.price}\n\n` +
+                `Kya yeh stock mein available hai?`;
+    const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank");
+  }
+
+  // Automatic har product card par click lagane ka logic
+  document.addEventListener("DOMContentLoaded", () => {
+    // Page ke saare images dhoondhega jo product cards ke andar hain
+    const images = document.querySelectorAll("img");
+    
+    images.forEach(img => {
+      // Banner ya chhote icons ko chhod kar sirf product cards pakdega
+      const card = img.closest("div[class*='card'], div[class*='product'], div[class*='item'], article") || img.parentElement.parentElement;
+      
+      if (card && card.innerText.includes("₹") && img.clientHeight > 100) {
+        img.style.cursor = "pointer";
+        
+        img.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          const textLines = card.innerText.split("\n").map(t => t.trim()).filter(Boolean);
+          const priceMatch = card.innerText.match(/₹[\d,]+/g) || ["₹899"];
+          const discountMatch = card.innerText.match(/\d+%\s*OFF/i);
+          const ratingMatch = card.innerText.match(/\d\.\d/);
+
+          // Title aur Brand nikalna
+          let title = textLines.find(line => !line.includes("₹") && !line.includes("OFF") && !line.includes("Enquire") && line.length > 6) || "Premium Men's Wear";
+          let brand = textLines.find(line => line === line.toUpperCase() && line.length > 3 && !line.includes("OFF") && !line.includes("NEW")) || "EXCLUSIVE COLLECTION";
+
+          currentProduct = {
+            img: img.src,
+            title: card.dataset.title || title,
+            brand: card.dataset.brand || brand,
+            price: priceMatch[0],
+            mrp: priceMatch[1] || "",
+            discount: discountMatch ? discountMatch[0] : "SPECIAL OFFER",
+            rating: ratingMatch ? ratingMatch[0] : "4.5",
+            fabric: card.dataset.fabric || "100% Pure Cotton / Premium Blend",
+            fit: card.dataset.fit || "Tailored Slim Fit",
+            occasion: card.dataset.occasion || "Casual, Party & Festive"
+          };
+
+          // Modal mein data bharna
+          document.getElementById("pd-img").src = currentProduct.img;
+          document.getElementById("pd-title").innerText = currentProduct.title;
+          document.getElementById("pd-brand").innerText = currentProduct.brand;
+          document.getElementById("pd-price").innerText = currentProduct.price;
+          document.getElementById("pd-mrp").innerText = currentProduct.mrp;
+          document.getElementById("pd-discount").innerText = currentProduct.discount;
+          document.getElementById("pd-rating").innerHTML = `${currentProduct.rating} <span>★</span>`;
+          document.getElementById("pd-fabric").innerText = currentProduct.fabric;
+          document.getElementById("pd-fit").innerText = currentProduct.fit;
+          document.getElementById("pd-occasion").innerText = currentProduct.occasion;
+
+          document.getElementById("pd-modal").style.display = "block";
+          document.body.style.overflow = "hidden";
+        });
+      }
+    });
+  });
+</script>
+<!-- ====== FLIPKART STYLE PRODUCT DETAIL POPUP END ====== -->
